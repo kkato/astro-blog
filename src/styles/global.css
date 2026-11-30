@@ -282,9 +282,6 @@ main.container {
   font-weight: 700;
   font-size: 18px;
 }
-.cat-list p {
-  font-size: 14px;
-}
 
 /* ---------- search ---------- */
 #search-input {
