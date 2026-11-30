@@ -19,7 +19,6 @@ const posts = (await getPosts()).filter((p) => p.data.category === category.slug
 <Base title={category.slug} description={category.description}>
   <p class="eyebrow"><a href="/categories/">Categories</a></p>
   <h1 class="page-title">{category.slug}</h1>
-  <p class="dim">{category.description}</p>
   <section class="section">
     <PostList posts={posts} showCategory={false} />
   </section>
