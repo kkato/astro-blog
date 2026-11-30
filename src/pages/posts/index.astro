@@ -1,6 +1,5 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Prompt from "@/components/Prompt.astro";
 import PostList from "@/components/PostList.astro";
 import { formatDate, getPosts, type Post } from "@/lib/posts";
 
@@ -12,19 +11,15 @@ for (const post of posts) {
 }
 ---
 
-<Base title="posts">
-  <section class="block">
-    <Prompt command="ls -lt posts/" />
-    <div class="output">
-      <p class="dim">total {posts.length}</p>
-      {
-        [...byYear].map(([year, yearPosts]) => (
-          <>
-            <p class="comment"># {year}</p>
-            <PostList posts={yearPosts} />
-          </>
-        ))
-      }
-    </div>
-  </section>
+<Base title="Posts">
+  <h1 class="page-title">Posts</h1>
+  <p class="dim">{posts.length} 件</p>
+  {
+    [...byYear].map(([year, yearPosts]) => (
+      <section class="section">
+        <h2 class="section-title">{year}</h2>
+        <PostList posts={yearPosts} />
+      </section>
+    ))
+  }
 </Base>

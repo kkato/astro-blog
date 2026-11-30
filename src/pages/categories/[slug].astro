@@ -1,6 +1,5 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Prompt from "@/components/Prompt.astro";
 import PostList from "@/components/PostList.astro";
 import { getPosts } from "@/lib/posts";
 import { categories, type Category } from "@/lib/site";
@@ -18,10 +17,10 @@ const posts = (await getPosts()).filter((p) => p.data.category === category.slug
 ---
 
 <Base title={category.slug} description={category.description}>
-  <section class="block">
-    <Prompt command={`ls -t categories/${category.slug}/`} />
-    <div class="output">
-      <PostList posts={posts} showCategory={false} />
-    </div>
+  <p class="eyebrow"><a href="/categories/">Categories</a></p>
+  <h1 class="page-title">{category.slug}</h1>
+  <p class="dim">{category.description}</p>
+  <section class="section">
+    <PostList posts={posts} showCategory={false} />
   </section>
 </Base>
