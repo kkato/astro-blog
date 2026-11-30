@@ -1,4 +1,3 @@
-ウォンテッドリー株式会社のインフラエンジニア \
 おうち Kubernetes クラスタを運用中 \
 PostgreSQL Significant Contributor 目指してがんばる💪
 
