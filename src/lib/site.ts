@@ -2,7 +2,6 @@ export const site = {
   title: "kkato.dev",
   description: "Kubernetes やデータベースなど、インフラまわりの技術ブログ",
   author: "Ken Kato",
-  prompt: "kkato@dev",
 };
 
 export const socials = [
@@ -26,8 +25,8 @@ export const categories = [
 export type Category = (typeof categories)[number];
 
 export const navItems = [
-  { href: "/posts/", command: "ls", label: "posts" },
-  { href: "/categories/", command: "tree", label: "categories" },
-  { href: "/search/", command: "grep", label: "search" },
-  { href: "/about/", command: "whoami", label: "about" },
+  { href: "/posts/", label: "Posts" },
+  { href: "/categories/", label: "Categories" },
+  { href: "/search/", label: "Search" },
+  { href: "/about/", label: "About" },
 ];

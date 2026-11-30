@@ -1,44 +1,28 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Prompt from "@/components/Prompt.astro";
 import { getPosts } from "@/lib/posts";
 import { categories } from "@/lib/site";
 
 const posts = await getPosts();
-const tree = categories.map((category) => ({
+const list = categories.map((category) => ({
   category,
-  posts: posts.filter((p) => p.data.category === category.slug),
+  count: posts.filter((p) => p.data.category === category.slug).length,
 }));
 ---
 
-<Base title="categories">
-  <section class="block">
-    <Prompt command="tree categories/" />
-    <div class="output tree">
-      <p>categories/</p>
-      {
-        tree.map(({ category, posts: categoryPosts }, i) => {
-          const lastDir = i === tree.length - 1;
-          return (
-            <>
-              <p>
-                <span class="dim">{lastDir ? "└── " : "├── "}</span>
-                <a href={`/categories/${category.slug}/`} class="dir">{category.slug}/</a>
-              </p>
-              {categoryPosts.map((post, j) => (
-                <p>
-                  <span class="dim">
-                    {lastDir ? "    " : "│   "}
-                    {j === categoryPosts.length - 1 ? "└── " : "├── "}
-                  </span>
-                  <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-                </p>
-              ))}
-            </>
-          );
-        })
-      }
-      <p class="dim tree-summary">{categories.length} directories, {posts.length} files</p>
-    </div>
-  </section>
+<Base title="Categories">
+  <h1 class="page-title">Categories</h1>
+  <ul class="cat-list">
+    {
+      list.map(({ category, count }) => (
+        <li>
+          <a href={`/categories/${category.slug}/`}>
+            <span class="cat-name">{category.slug}</span>
+            <span class="dim">{count}</span>
+          </a>
+          <p class="dim">{category.description}</p>
+        </li>
+      ))
+    }
+  </ul>
 </Base>
