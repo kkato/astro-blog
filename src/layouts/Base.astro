@@ -22,7 +22,7 @@ const current = Astro.url.pathname;
     <meta property="og:title" content={title ?? site.title} />
     <meta property="og:description" content={description} />
     <link rel="canonical" href={new URL(current, Astro.site)} />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title={site.title} href="/index.xml" />
     <script is:inline>
       (() => {
