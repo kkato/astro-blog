@@ -52,7 +52,6 @@ macos-option-as-alt = true
 | `Option + f` / `Option + b` | 1単語右へ移動 / 1単語左へ移動 |
 | `Option + d` | カーソル右の1単語を削除 |
 | `Option + }` / `Option + {` | 次の空行へ移動 / 前の空行へ移動 |
-| `Ctrl + v` / `Option + v` | 1ページ下へ移動 / 1ページ上へ移動 |
 | `Option + <` / `Option + >` | ファイルの先頭へ移動 / ファイルの末尾へ移動 |
 
 `keybindings.json` に以下を追加します。
@@ -64,8 +63,6 @@ macos-option-as-alt = true
   { "key": "alt+d", "command": "deleteWordRight", "when": "textInputFocus && !editorReadonly" },
   { "key": "alt+shift+]", "command": "cursorMove", "args": { "to": "nextBlankLine" }, "when": "textInputFocus" },
   { "key": "alt+shift+[", "command": "cursorMove", "args": { "to": "prevBlankLine" }, "when": "textInputFocus" },
-  { "key": "ctrl+v", "command": "cursorPageDown", "when": "textInputFocus" },
-  { "key": "alt+v", "command": "cursorPageUp", "when": "textInputFocus" },
   { "key": "alt+shift+,", "command": "cursorTop", "when": "textInputFocus" },
   { "key": "alt+shift+.", "command": "cursorBottom", "when": "textInputFocus" }
 ]
