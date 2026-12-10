@@ -6,85 +6,40 @@ draft: false
 tags: ["kubernetes", "prometheus"]
 ---
 
-Prometheusはデフォルトでローカルディスクにメトリクスを保存しますが、長期保存やHA構成を実現するためにリモートストレージが必要になります。代表的な選択肢としてThanos・Cortex・Mimirの3つがあり、業務で検討する機会があったので比較してまとめました。
+Prometheusのメトリクスを長期保存するための選択肢として、Thanos・Cortex・Mimirがあります。業務で検討する機会があったので、それぞれの特徴やコミュニティの動向を簡単にまとめました。
 
 ### 比較表
 
-| | [Thanos](https://github.com/thanos-io/thanos) | [Cortex](https://github.com/cortexproject/cortex) | [Mimir](https://github.com/grafana/mimir) |
+| | [Thanos](https://thanos.io/) | [Cortex](https://cortexmetrics.io/) | [Mimir](https://grafana.com/oss/mimir/) |
 |---|---|---|---|
-| 開発元 | コミュニティ (元Improbable) | コミュニティ (元Weaveworks) | Grafana Labs |
-| GitHub Stars | ~14,200 | ~5,900 | ~5,200 |
+| 開発主体 | コミュニティ | コミュニティ | Grafana Labs中心 |
 | ライセンス | Apache 2.0 | Apache 2.0 | AGPL-3.0 |
 | CNCF | Incubating | Incubating | - |
-| データ取り込み | Sidecar (pull) / Receiver (push) | remote_write (push) | remote_write (push) |
-| マルチテナント | 限定的 (Receiver経由) | ネイティブ対応 | ネイティブ対応 |
-| ダウンサンプリング | あり (ネイティブ) | なし | なし |
-| オブジェクトストレージ | S3, GCS, Azure, Swift, COS | S3, GCS, Azure, Swift | S3, GCS, Azure, Swift |
+| 連携方式 | Sidecar / remote_write | remote_write | remote_write |
+| 主な用途 | 既存のPrometheusに長期保存を追加 | 複数チームのメトリクスを集約 | 大規模なメトリクス基盤 |
+
+連携方式は、Prometheusと同じPodにコンテナを追加するSidecar方式と、Prometheusからメトリクスを送信するremote_write方式があります。Thanosは両方に対応し、CortexとMimirはremote_writeを使います。
 
 ### 各プロジェクトの特徴
 
 #### Thanos
 
-コミュニティ主導でCNCF Incubatingプロジェクトになっています。最大の特徴はSidecarパターンで、既存のPrometheusに手を加えずに横に並べる形でデプロイできます。
+既存のPrometheusを活かしながら長期保存や複数クラスタの横断検索を追加できるプロジェクトです。Sidecar方式で段階的に導入できるので、今の監視環境を拡張したい場合に向いています。
 
-各コンポーネントの役割:
-
-- Sidecar: PrometheusのPodに並べてデプロイするコンテナ。PrometheusがローカルにTSDBブロックをフラッシュするタイミング（2時間ごと）でオブジェクトストレージにアップロードします
-- Store Gateway: オブジェクトストレージ上の過去データを読み出し、クエリに応答するコンポーネント
-- Querier: PromQL互換のクエリエンドポイント。SidecarやStore Gatewayに問い合わせて結果を集約し、Grafanaに返します
-- Compactor: オブジェクトストレージ上のブロックをダウンサンプリング・コンパクションするバックグラウンドプロセス
-
-```mermaid
-graph LR
-    A[Prometheus + Sidecar] -->|アップロード| B[オブジェクトストレージ]
-    B --> C[Store Gateway]
-    B --> D[Compactor]
-    C --> E[Querier]
-    E --> F[Grafana]
-```
-
-ダウンサンプリング（5分・1時間粒度）をCompactorがネイティブでサポートしているため、数年分の長期データを扱う場合でも高速にクエリできます。マルチテナントはReceiverコンポーネント経由で実現できますが、CortexやMimirと比較すると後付けの印象が強いです。
-
-既存のPrometheusをそのまま活かせる点が最大の強みで、段階的に導入できます。スター数も3つの中で最も多く、コミュニティの安定感があります。
+CNCFのIncubatingプロジェクトで、コミュニティ主導で開発されています。公開ミーティングやPrometheusコミュニティとの交流もあり、既存環境をベースに長く運用する候補として検討しやすいと思います。[コミュニティの活動](https://thanos.io/tip/contributing/community.md/)も公開されています。
 
 #### Cortex
 
-Weaveworksが開発を始め、現在はCNCF Incubatingプロジェクトとして継続しています。マルチテナントとスケーラビリティを最初から設計に組み込んだマイクロサービスアーキテクチャが特徴で、Prometheusからの `remote_write` でデータを受け取ります。
+複数チームのメトリクスを分離しながら、共通の基盤に集約する用途に向いています。Thanosと同じくCNCFのIncubatingプロジェクトで、Apache 2.0ライセンスです。
 
-各コンポーネントの役割:
-
-- Distributor: `remote_write` リクエストを受け取り、複数のIngesterに振り分けるコンポーネント。どのテナントのデータかは `X-Scope-OrgID` リクエストヘッダーで識別します
-- Ingester: 受け取ったメトリクスを一時的にメモリに保持し、定期的にオブジェクトストレージへ書き出すコンポーネント
-- Querier: PromQLクエリを処理するコンポーネント。IngesterとオブジェクトストレージからデータをフェッチしてGrafanaに返します
-
-```mermaid
-graph LR
-    A[Prometheus] -->|remote_write| B[Distributor]
-    B --> C[Ingester]
-    C --> D[オブジェクトストレージ]
-    D --> E[Querier]
-    C --> E
-    E --> F[Grafana]
-```
-
-GrafanaクラウドはもともとCortexで動いていました。
-
-ただし、2022年3月にGrafana LabsがMimirを公開して以降、CortexへのGrafana Labsの貢献はほぼ停止しています。新規プロジェクトでマイクロサービス型を選ぶ場合は、後継にあたるMimirを選ぶほうが無難です。CortexからMimirへの移行ガイドも公式で提供されており、多くの構成で10分以内に移行できると案内されています。
+Mimirの分岐後もコミュニティによる開発が続いています。2025年には[公式ブログ](https://cortexmetrics.io/blog/)が始まり、機能改善や運用ノウハウも発信されています。共通の監視基盤を作りたい場合に、ライセンスも含めて比較したい選択肢です。
 
 #### Grafana Mimir
 
-Grafana Labsが2022年にCortexをフォークして公開したプロジェクトです。Cortexから不要な機能を削ぎ落とし、設定パラメータを大幅に整理した上でいくつかの大きな改善を加えています。3つの中で最も活発に開発されており、Grafana Cloud MetricsやGrafana Enterprise Metrics (GEM)の基盤として実際に使われています。
+Grafana LabsがCortexをベースに公開したプロジェクトで、大規模なメトリクス基盤に向いています。Grafana Cloudでの運用経験を開発に反映している点が特徴です。[公式サイト](https://grafana.com/oss/mimir/)でも、Grafana Labsが開発を主導する方針を示しています。
 
-スター数はThanos・Cortexより少ないですが、新しいプロジェクトであることを考えると妥当な数字です。1テナントあたり10億アクティブ系列での動作実績があり、スケーラビリティは3つの中で最も高いとされています。
-
-ライセンスがAGPL-3.0である点は注意が必要です。内部利用であれば問題になりにくいですが、Mimirを組み込んだサービスを外部に提供する場合はソースコードの開示義務が生じます。
+商用サービスと並行して開発されているため、継続的な改善を期待しやすいと思います。新しく共通の監視基盤を作るなら有力な候補ですが、ライセンスはAGPL-3.0です。
 
 ### まとめ
 
-既存のPrometheusに手を加えずに長期保存だけ追加したい場合はThanosが最も低リスクです。マルチテナントや大規模スケールが必要な場合は、CortexよりMimirを選ぶのが現時点では賢明だと思います。ただしMimirのAGPLライセンスが組織のポリシーに合わない場合は、Apache 2.0のThanosかCortexが選択肢になります。
-
-### 参考
-
-- [Thanos 公式サイト](https://thanos.io/)
-- [Cortex 公式サイト](https://cortexmetrics.io/)
-- [Grafana Mimir 公式ドキュメント](https://grafana.com/docs/mimir/latest/)
+既存のPrometheusに長期保存を追加するならThanos、新しく大規模な監視基盤を作るならMimirを中心に検討するのが良さそうです。Apache 2.0のライセンスで複数チームのメトリクスを集約したい場合は、Cortexも候補になります。

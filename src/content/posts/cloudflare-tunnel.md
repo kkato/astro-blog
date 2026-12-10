@@ -27,7 +27,7 @@ Cloudflareダッシュボードからトンネルを作成します。
 
 ![](/images/cloudflare-tunnel/create-cloudflare-tunnel2.png)
 
-トンネルが作成されると、環境のセットアップ画面が表示されます。ここに表示されるトンネルトークンを後ほど使います。
+トンネルが作成されると、環境のセットアップ画面が表示されます。今回はKubernetes側から接続するため、この画面でのコマンド実行は不要です。
 
 ![](/images/cloudflare-tunnel/create-cloudflare-tunnel3.png)
 
@@ -46,50 +46,25 @@ cloudflare-tunnel-ingress-controllerがCloudflare APIを操作するためのト
 - **Account** / **Cloudflare Tunnel** / **Edit**
 - **Zone** / **DNS** / **Edit**
 
-### シークレットをGCP Secret Managerに登録
+### Secretの作成
 
-External Secrets Operatorを使ってGCP Secret ManagerからKubernetesのSecretを自動生成する構成にしています。以下の3つのシークレットを登録します。
+APIトークン、アカウントID、トンネル名をKubernetesのSecretに登録します。先にnamespaceを作成しておきます。
 
 ```bash
-echo -n "<your-api-token>" | gcloud secrets create cloudflare-api-token --data-file=-
-echo -n "<your-account-id>" | gcloud secrets create cloudflare-account-id --data-file=-
-echo -n "<your-tunnel-name>" | gcloud secrets create cloudflare-tunnel-name --data-file=-
+kubectl create namespace cloudflare-tunnel-ingress-controller
+
+kubectl create secret generic cloudflare-credentials \
+  -n cloudflare-tunnel-ingress-controller \
+  --from-literal=api_token='<your-api-token>' \
+  --from-literal=account_id='<your-account-id>' \
+  --from-literal=tunnel_name='kkato.app'
 ```
 
-アカウントIDはCloudflareダッシュボードのURLやトンネルトークンのデコード結果から確認できます。
-
-### ExternalSecretの作成
-
-GCP Secret Managerから取得したシークレットをKubernetes Secretとして同期するExternalSecretを定義します。
-
-```yaml
-apiVersion: external-secrets.io/v1
-kind: ExternalSecret
-metadata:
-  name: cloudflare-credentials
-  namespace: cloudflare-tunnel-ingress-controller
-spec:
-  refreshInterval: 1h
-  secretStoreRef:
-    name: cluster-secret-store
-    kind: ClusterSecretStore
-  target:
-    name: cloudflare-credentials
-  data:
-    - secretKey: api_token
-      remoteRef:
-        key: cloudflare-api-token
-    - secretKey: account_id
-      remoteRef:
-        key: cloudflare-account-id
-    - secretKey: tunnel_name
-      remoteRef:
-        key: cloudflare-tunnel-name
-```
+アカウントIDはCloudflareダッシュボードで確認できます。トンネル名は先ほど作成した名前に合わせます。
 
 ### cloudflare-tunnel-ingress-controllerのインストール
 
-Argo CD Applicationとして定義します。Helm Chartとvalues.yaml、そしてExternalSecretを含むGitリポジトリを組み合わせたマルチソース構成です。
+Argo CD Applicationとして定義します。Helm Chartと、values.yamlを置いたGitリポジトリを指定します。
 
 ```yaml
 apiVersion: argoproj.io/v1alpha1
@@ -109,9 +84,6 @@ spec:
     - repoURL: git@github.com:kkato/k8s
       targetRevision: main
       ref: values
-    - repoURL: git@github.com:kkato/k8s
-      targetRevision: main
-      path: addons/cloudflare-tunnel-ingress-controller
   destination:
     server: https://kubernetes.default.svc
     namespace: cloudflare-tunnel-ingress-controller
@@ -121,16 +93,12 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
-      - ServerSideApply=true
 ```
 
-`ServerSideApply=true` を指定しています。これはCRDなど大きなリソースで `metadata.annotations` のサイズ上限（262144バイト）を超える問題を回避するためです。
-
-values.yamlでは、トンネル名とシークレットの参照を設定します。
+values.yamlでは、先ほど作成したSecretを参照します。
 
 ```yaml
 cloudflare:
-  tunnelName: kkato.app
   secretRef:
     name: cloudflare-credentials
     accountIDKey: account_id
