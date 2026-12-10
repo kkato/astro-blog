@@ -1,6 +1,6 @@
 ---
 title: "emacs tips"
-date: 2026-12-10T12:00:00+09:00
+date: 2026-12-10T16:35:13+09:00
 category: "devtools"
 draft: false
 ---
