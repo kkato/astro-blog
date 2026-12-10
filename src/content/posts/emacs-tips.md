@@ -14,25 +14,30 @@ draft: false
 | キー | 意味 | 説明 | 使える場所 |
 |------|------|------|------|
 | `Ctrl + f` / `Ctrl + b` | forward / backward | 1文字右へ移動 / 1文字左へ移動 | |
-| `Option + f` / `Option + b` | forward / backward | 1単語右へ移動 / 1単語左へ移動 | Ghostty / VSCode |
 | `Ctrl + n` / `Ctrl + p` | next / previous | 次の行へ移動 / 前の行へ移動 | |
 | `Ctrl + a` / `Ctrl + e` | a（アルファベットの最初）/ end | 行頭へ移動 / 行末へ移動 | |
-| `Option + }` / `Option + {` | | 次の空行へ移動 / 前の空行へ移動 | VSCode |
-| `Option + <` / `Option + >` | | ファイルの先頭へ移動 / ファイルの末尾へ移動 | VSCode |
 
 ## 編集
 
 | キー | 意味 | 説明 | 使える場所 |
 |------|------|------|------|
 | `Backspace` | | カーソル左の1文字を削除 | |
-| `Option + Backspace` | | カーソル左の1単語を削除 | |
 | `Cmd + Backspace` | | カーソルから行頭までを削除 | |
 | `Ctrl + d` | delete | カーソル右の1文字を削除 | |
-| `Option + d` | delete | カーソル右の1単語を削除 | Ghostty / VSCode |
 | `Ctrl + k` | kill | カーソルから行末までを削除 | |
 | `Ctrl + y` | yank | `Ctrl + k` で削除した文字列を貼り付け | |
 | `Ctrl + t` | transpose | カーソル前後の文字を入れ替え | |
 | `Ctrl + o` | open line | カーソル位置で改行（カーソルは動かない） | |
+
+## Option
+
+| キー | 意味 | 説明 | 使える場所 |
+|------|------|------|------|
+| `Option + f` / `Option + b` | forward / backward | 1単語右へ移動 / 1単語左へ移動 | Ghostty / VSCode |
+| `Option + }` / `Option + {` | | 次の空行へ移動 / 前の空行へ移動 | VSCode |
+| `Option + <` / `Option + >` | | ファイルの先頭へ移動 / ファイルの末尾へ移動 | VSCode |
+| `Option + Backspace` | | カーソル左の1単語を削除 | |
+| `Option + d` | delete | カーソル右の1単語を削除 | Ghostty / VSCode |
 
 ## Ghostty の設定
 
