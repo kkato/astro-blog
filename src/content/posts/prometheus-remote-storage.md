@@ -32,7 +32,7 @@ Prometheusはデフォルトでローカルディスクにメトリクスを保�
 
 Thanosと同じくCNCF Incubatingプロジェクトで、ライセンスはApache 2.0です。複数チームのメトリクスを分離しながら、共通の基盤に集約できるのが特徴です。
 
-Mimirの分岐後もコミュニティによる開発が続いており、2025年には[公式ブログ](https://cortexmetrics.io/blog/)も始まっています。
+Mimirの分岐でGrafana Labsが抜けたため、2022年は開発が落ち込みましたが、現在はAWSやAppleのエンジニアが中心となって開発が続いています。
 
 #### Grafana Mimir
 
