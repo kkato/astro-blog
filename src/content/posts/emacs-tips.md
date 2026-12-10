@@ -69,3 +69,25 @@ macos-option-as-alt = true
   { "key": "alt+shift+.", "command": "cursorBottom", "when": "textInputFocus" }
 ]
 ```
+
+## 覚え方
+
+| キー | 元の単語 |
+|------|------|
+| `Ctrl + f` / `Ctrl + b` | forward / backward |
+| `Ctrl + n` / `Ctrl + p` | next / previous |
+| `Ctrl + a` / `Ctrl + e` | a（アルファベットの最初）/ end |
+| `Ctrl + h` | 決まった単語はない（vim の `h` と同じく左と覚える） |
+| `Ctrl + d` | delete |
+| `Ctrl + k` | kill |
+| `Ctrl + y` | yank（`Ctrl + k` で消した文字列を引っぱり出す） |
+| `Ctrl + t` | transpose |
+| `Ctrl + o` | open line |
+| `Ctrl + w` | word |
+| `Ctrl + u` | 決まった単語はない（undo the line と覚える） |
+
+`Option` を使うキーは、次のように覚えます。
+
+- `Option + f` / `b` / `d` は、`Ctrl` と同じ動きを1単語ごとにします
+- `Option + {` / `}` は、かっこの向きのとおり前の空行 / 次の空行へ移動します
+- `Option + <` / `>` は、矢印の向きのとおりファイルの先頭 / 末尾へ移動します
