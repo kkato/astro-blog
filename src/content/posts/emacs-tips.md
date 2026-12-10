@@ -36,10 +36,10 @@ Vim も良いですが、モードの切り替えや VSCode 上でエミュレ�
 
 | キー | 説明 |
 |------|------|
-| `Option + f` / `Option + b` | 1単語右/左へ移動 |
+| `Option + f` / `Option + b` | 1単語右へ移動 / 1単語左へ移動 |
 | `Option + d` | カーソル右の1単語を削除 |
 
-設定ファイルに以下を追加すると、`Option` キーが Emacs の Meta キーとして動く。
+設定ファイルに以下を追加すると、`Option` キーが Emacs の Meta キーとして動きます。
 
 ```
 macos-option-as-alt = true
@@ -49,13 +49,13 @@ macos-option-as-alt = true
 
 | キー | 説明 |
 |------|------|
-| `Option + f` / `Option + b` | 1単語右/左へ移動 |
+| `Option + f` / `Option + b` | 1単語右へ移動 / 1単語左へ移動 |
 | `Option + d` | カーソル右の1単語を削除 |
-| `Option + }` / `Option + {` | 次/前の空行へ移動 |
-| `Ctrl + v` / `Option + v` | 1ページ下/上へ移動 |
-| `Option + <` / `Option + >` | ファイルの先頭/末尾へ移動 |
+| `Option + }` / `Option + {` | 次の空行へ移動 / 前の空行へ移動 |
+| `Ctrl + v` / `Option + v` | 1ページ下へ移動 / 1ページ上へ移動 |
+| `Option + <` / `Option + >` | ファイルの先頭へ移動 / ファイルの末尾へ移動 |
 
-`keybindings.json` に以下を追加する。
+`keybindings.json` に以下を追加します。
 
 ```json
 [
