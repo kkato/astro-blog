@@ -5,11 +5,9 @@ category: "devtools"
 draft: false
 ---
 
-最近 HHKB を購入したが、矢印キーがなくて困っている。
-
-Vim も良いが、モードの切り替えや VSCode 上でエミュレータを動かすぶん少し遅くなるのが気になる。
-
-そこで、macOS の標準テキスト入力でもそのまま使える Emacs キーバインドを覚えることにした。
+最近 HHKB を購入したのですが、矢印キーがなくて困っています。\
+Vim も良いですが、モードの切り替えや VSCode 上でエミュレータを動かすぶん少し遅くなるのが気になります。\
+そこで、macOS の標準テキスト入力でもそのまま使える Emacs キーバインドを覚えることにしました。
 
 ## macOS 標準で使えるもの
 
@@ -17,9 +15,9 @@ Vim も良いが、モードの切り替えや VSCode 上でエミュレータ�
 
 | キー | 説明 |
 |------|------|
-| `Ctrl + f` / `Ctrl + b` | 1文字右/左へ移動 |
-| `Ctrl + n` / `Ctrl + p` | 次/前の行へ移動 |
-| `Ctrl + a` / `Ctrl + e` | 行頭/行末へ移動 |
+| `Ctrl + f` / `Ctrl + b` | 1文字右へ移動 / 1文字左へ移動 |
+| `Ctrl + n` / `Ctrl + p` | 次の行へ移動 / 前の行へ移動 |
+| `Ctrl + a` / `Ctrl + e` | 行頭へ移動 / 行末へ移動 |
 | `Ctrl + v` | 1ページ下へスクロール |
 
 ### 編集
@@ -39,16 +37,16 @@ Vim も良いが、モードの切り替えや VSCode 上でエミュレータ�
 
 | キー | 説明 |
 |------|------|
-| `Option + f` / `Option + b` | 1単語右/左へ移動 |
+| `Option + f` / `Option + b` | 1単語右へ移動 / 1単語左へ移動 |
 | `Option + d` | カーソル右の1単語を削除 |
 
-Ghostty は `~/.config/ghostty/config` に以下を追加すると、`Option` キーが Emacs の Meta キーとして動く。
+Ghostty は `~/.config/ghostty/config` に以下を追加すると、`Option` キーが Emacs の Meta キーとして動きます。
 
 ```
 macos-option-as-alt = true
 ```
 
-VSCode は `keybindings.json` に以下を追加する。
+VSCode は `keybindings.json` に以下を追加します。
 
 ```json
 [
