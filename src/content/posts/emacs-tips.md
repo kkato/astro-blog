@@ -29,7 +29,6 @@ draft: false
 | `Ctrl + y` | yank（引っぱり出す） | `Ctrl + k` で削除した文字列を貼り付け |
 | `Ctrl + t` | transpose | カーソル前後の文字を入れ替え |
 | `Ctrl + o` | open line | カーソル位置で改行（カーソルは動かない） |
-| `Option + Delete` | | カーソル左の1単語を削除 |
 | `Cmd + Delete` | | カーソルから行頭までを削除 |
 
 ## Option で単語ごとに動かす（Ghostty / VSCode）
@@ -40,13 +39,9 @@ draft: false
 |------|------|------|
 | `Option + f` / `Option + b` | forward / backward | 1単語右へ移動 / 1単語左へ移動 |
 | `Option + d` | delete | カーソル右の1単語を削除 |
+| `Option + Delete` | Delete | カーソル左の1単語を削除（macOS 標準でも使える） |
 
-## Ghostty で使うもの
-
-| キー | 意味 | 説明 |
-|------|------|------|
-| `Ctrl + w` / `Option + Delete` | word | カーソル左の1単語を削除 |
-| `Ctrl + u` / `Cmd + Delete` | undo the line | カーソルから行頭までを削除（zsh では行全体を削除） |
+## Ghostty の設定
 
 `Option + f` などを使うには、設定ファイルに以下を追加します。`Option` キーが Emacs の Meta キーとして動きます。
 
