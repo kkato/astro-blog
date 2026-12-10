@@ -18,7 +18,6 @@ Vim も良いですが、モードの切り替えや VSCode 上でエミュレ�
 | `Ctrl + f` / `Ctrl + b` | 1文字右へ移動 / 1文字左へ移動 |
 | `Ctrl + n` / `Ctrl + p` | 次の行へ移動 / 前の行へ移動 |
 | `Ctrl + a` / `Ctrl + e` | 行頭へ移動 / 行末へ移動 |
-| `Ctrl + v` | 1ページ下へスクロール |
 
 ### 編集
 
@@ -33,25 +32,41 @@ Vim も良いですが、モードの切り替えや VSCode 上でエミュレ�
 | `Option + Delete` | カーソル左の1単語を削除 |
 | `Cmd + Delete` | カーソルから行頭までを削除 |
 
-## Ghostty / VSCode で設定して使うもの
+## Ghostty で設定して使うもの
 
 | キー | 説明 |
 |------|------|
-| `Option + f` / `Option + b` | 1単語右へ移動 / 1単語左へ移動 |
+| `Option + f` / `Option + b` | 1単語右/左へ移動 |
 | `Option + d` | カーソル右の1単語を削除 |
 
-Ghostty は `~/.config/ghostty/config` に以下を追加すると、`Option` キーが Emacs の Meta キーとして動きます。
+設定ファイルに以下を追加すると、`Option` キーが Emacs の Meta キーとして動く。
 
 ```
 macos-option-as-alt = true
 ```
 
-VSCode は `keybindings.json` に以下を追加します。
+## VSCode で設定して使うもの
+
+| キー | 説明 |
+|------|------|
+| `Option + f` / `Option + b` | 1単語右/左へ移動 |
+| `Option + d` | カーソル右の1単語を削除 |
+| `Option + }` / `Option + {` | 次/前の空行へ移動 |
+| `Ctrl + v` / `Option + v` | 1ページ下/上へ移動 |
+| `Option + <` / `Option + >` | ファイルの先頭/末尾へ移動 |
+
+`keybindings.json` に以下を追加する。
 
 ```json
 [
   { "key": "alt+f", "command": "cursorWordEndRight", "when": "textInputFocus" },
   { "key": "alt+b", "command": "cursorWordStartLeft", "when": "textInputFocus" },
-  { "key": "alt+d", "command": "deleteWordRight", "when": "textInputFocus && !editorReadonly" }
+  { "key": "alt+d", "command": "deleteWordRight", "when": "textInputFocus && !editorReadonly" },
+  { "key": "alt+shift+]", "command": "cursorMove", "args": { "to": "nextBlankLine" }, "when": "textInputFocus" },
+  { "key": "alt+shift+[", "command": "cursorMove", "args": { "to": "prevBlankLine" }, "when": "textInputFocus" },
+  { "key": "ctrl+v", "command": "cursorPageDown", "when": "textInputFocus" },
+  { "key": "alt+v", "command": "cursorPageUp", "when": "textInputFocus" },
+  { "key": "alt+shift+,", "command": "cursorTop", "when": "textInputFocus" },
+  { "key": "alt+shift+.", "command": "cursorBottom", "when": "textInputFocus" }
 ]
 ```
