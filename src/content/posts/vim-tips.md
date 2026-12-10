@@ -1,5 +1,5 @@
 ---
-title: "vim tips"
+title: "Vim tips"
 date: 2026-02-01T17:39:47+09:00
 category: "devtools"
 draft: false
